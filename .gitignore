@@ -1,0 +1,9 @@
+target/
+.classpath
+.project
+.settings/
+.idea/
+*.log
+.env
+/data/*.mv.db
+/data/*.trace.db
