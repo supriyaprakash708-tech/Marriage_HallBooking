@@ -245,11 +245,12 @@ MarriageHallBooking/
 └── README.md
 ```
 
+
 ## 🌐 Live Demo
 
-Add your deployed application link here after deployment.
+**Live Website:** [Marriage Hall Booking Management System](https://marriagehallbooking-production-edb67852.up.railway.app/)
 
-**Live Website: marriagehallbooking-production-edb67852.up.railway.app
+
 
 
 ## 📸 Screenshots
