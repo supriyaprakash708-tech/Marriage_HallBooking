@@ -251,27 +251,38 @@ Add your deployed application link here after deployment.
 
 **Live Website:** [Add your deployed link here]
 
+
 ## 📸 Screenshots
 
-Add screenshots of your application below.
-
 ### Home Page
-<!-- Add your Home Page screenshot here -->
+![Home Page](screenshorts/H1.png)
 
 ### Dashboard
-<!-- Add your Dashboard screenshot here -->
+![Dashboard](screenshorts/H1.png)
+
+![Dashboard](screenshorts/H2.png)
+
+### New Booking
+![New Booking](screenshorts/NB1.png)
+
+### Invalid Booking
+![Invalid Booking](screenshorts/IVB.png)
 
 ### Booking Management
-<!-- Add your Booking Management screenshot here -->
+![Booking Management](screenshorts/B1.png)
 
 ### Marriage Hall Directory
-<!-- Add your Marriage Hall Directory screenshot here -->
+![Marriage Hall Directory](screenshorts/MH1.png)
 
 ### Customer Directory
-<!-- Add your Customer Directory screenshot here -->
+![Customer Directory](screenshorts/C.png)
 
 ### Reports and Analytics
-<!-- Add your Reports screenshot here -->
+![Reports and Analytics](screenshorts/R1.png)
+
+![Reports and Analytics](screenshorts/R2.png)
+
+![Reports and Analytics](screenshorts/R3.png)
 
 ## 🔮 Future Enhancements
 
