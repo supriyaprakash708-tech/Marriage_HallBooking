@@ -256,34 +256,40 @@ MarriageHallBooking/
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](screenshorts/H1.png)
+
+<img width="1916" height="912" alt="H1" src="https://github.com/user-attachments/assets/328e7a47-7bad-496c-8d3b-126c4102dd6f" />
+
 
 ### Dashboard
-![Dashboard](screenshorts/H1.png)
+<img width="1916" height="912" alt="H1" src="https://github.com/user-attachments/assets/06a58e94-1961-4cc5-a26d-7ce8c6700905" />
 
-![Dashboard](screenshorts/H2.png)
+<img width="1917" height="912" alt="H2" src="https://github.com/user-attachments/assets/ed200405-64fa-4fd7-a8ae-958111eb3564" />
+
 
 ### New Booking
-![New Booking](screenshorts/NB1.png)
+
+<img width="621" height="667" alt="NB1" src="https://github.com/user-attachments/assets/d4450920-152c-4ada-bc63-defbb93d4872" />
 
 ### Invalid Booking
-![Invalid Booking](screenshorts/IVB.png)
+<img width="620" height="760" alt="IVB" src="https://github.com/user-attachments/assets/37970711-369d-4c42-9e31-5918ee599e66" />
 
 ### Booking Management
-![Booking Management](screenshorts/B1.png)
+<img width="1917" height="911" alt="B1" src="https://github.com/user-attachments/assets/8b8ab42a-6fa9-4d6c-80a5-f8a1f14ebf24" />
 
 ### Marriage Hall Directory
-![Marriage Hall Directory](screenshorts/MH1.png)
+
+<img width="1917" height="906" alt="MH1" src="https://github.com/user-attachments/assets/34be8514-ecdc-4d0b-9787-2d3aaf24cb53" />
+
 
 ### Customer Directory
-![Customer Directory](screenshorts/C.png)
+<img width="1917" height="912" alt="C" src="https://github.com/user-attachments/assets/4e6a921d-23c6-49d7-9e93-fbb6aa3e25ca" />
+
 
 ### Reports and Analytics
-![Reports and Analytics](screenshorts/R1.png)
+<img width="1917" height="915" alt="R1" src="https://github.com/user-attachments/assets/483141d5-cb95-445c-b578-183d42841e3c" />
+<img width="1917" height="910" alt="R2" src="https://github.com/user-attachments/assets/f5b62473-8cfc-4579-b4a0-602dcc3c5bb9" />
+<img width="1912" height="915" alt="R3" src="https://github.com/user-attachments/assets/3213b907-e3d7-455a-8d02-bf65fbc74c7f" />
 
-![Reports and Analytics](screenshorts/R2.png)
-
-![Reports and Analytics](screenshorts/R3.png)
 
 ## 🔮 Future Enhancements
 
