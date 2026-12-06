@@ -115,12 +115,29 @@
       </div>
       <div class="modal-body">
         <input type="hidden" id="bookingId">
-        <div class="mb-3"><label class="form-label" for="customerName">Customer name</label><input class="form-control" id="customerName" maxlength="100" required></div>
-        <div class="mb-3"><label class="form-label" for="hallName">Hall name</label><input class="form-control" id="hallName" maxlength="100" required></div>
+        <div class="mb-3">
+          <label class="form-label" for="customerName">Customer name</label>
+          <input class="form-control" id="customerName" type="text" maxlength="100"
+                 pattern="[A-Za-z ]+" title="Use alphabets and spaces only" autocomplete="name" required>
+          <small class="text-muted">Only alphabets and spaces are allowed.</small>
+        </div>
+        <div class="mb-3">
+          <label class="form-label" for="hallName">Marriage hall</label>
+          <select class="form-select" id="hallName" required>
+            <option value="">Select a marriage hall</option>
+            <option value="ADD_NEW">+ Add new hall</option>
+          </select>
+        </div>
+        <div class="mb-3 d-none" id="newHallGroup">
+          <label class="form-label" for="newHallName">New hall name</label>
+          <input class="form-control" id="newHallName" type="text" maxlength="100"
+                 pattern="[A-Za-z ]+" title="Use alphabets and spaces only">
+          <small class="text-muted">Only alphabets and spaces are allowed.</small>
+        </div>
         <div class="row g-3">
           <div class="col-sm-6"><label class="form-label" for="eventDate">Event date</label><input class="form-control" type="date" id="eventDate" required></div>
-          <div class="col-sm-6"><label class="form-label" for="hallCapacity">Hall capacity</label><input class="form-control" type="number" id="hallCapacity" min="51" required></div>
-          <div class="col-sm-6"><label class="form-label" for="rentAmount">Rent amount (₹)</label><input class="form-control" type="number" id="rentAmount" min="0.01" step="0.01" required></div>
+          <div class="col-sm-6"><label class="form-label" for="hallCapacity">Hall capacity</label><input class="form-control" type="number" id="hallCapacity" min="50" step="1" required></div>
+          <div class="col-sm-6"><label class="form-label" for="rentAmount">Rent amount (₹)</label><input class="form-control" type="number" id="rentAmount" min="500" step="50" value="500" required></div>
           <div class="col-sm-6"><label class="form-label" for="bookingStatus">Booking status</label><select class="form-select" id="bookingStatus" required><option value="PENDING">Pending</option><option value="CONFIRMED">Confirmed</option><option value="CANCELLED">Cancelled</option></select></div>
         </div>
         <div id="formAlert" class="mt-3"></div>

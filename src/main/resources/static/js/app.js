@@ -23,6 +23,37 @@ async function api(url, options={}) {
   }
   return data;
 }
+function keepAlphabetsOnly(value) {
+  return value.replace(/[^A-Za-z ]/g, '');
+}
+function populateHallOptions(selectedHall = '') {
+  const select = $('hallName');
+  const hallNames = [...new Set(bookings.map(b => String(b.hallName || '').trim()).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+  select.innerHTML = '<option value="">Select a marriage hall</option>';
+  hallNames.forEach(name => {
+    const option = document.createElement('option');
+    option.value = name;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+  const addOption = document.createElement('option');
+  addOption.value = 'ADD_NEW';
+  addOption.textContent = '+ Add new hall';
+  select.appendChild(addOption);
+  if (selectedHall) {
+    // Keep an existing hall selectable while editing, even if it is not in the current list.
+    if (![...select.options].some(option => option.value === selectedHall)) {
+      const option = document.createElement('option');
+      option.value = selectedHall;
+      option.textContent = selectedHall;
+      select.insertBefore(option, addOption);
+    }
+    select.value = selectedHall;
+  }
+  $('newHallGroup').classList.toggle('d-none', select.value !== 'ADD_NEW');
+  $('newHallName').required = select.value === 'ADD_NEW';
+}
 function money(value) {
   return '₹' + Number(value || 0).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2});
 }
@@ -66,17 +97,33 @@ function openForm(b=null) {
   $('eventDate').min = new Date(Date.now() - new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   if (b) {
     $('customerName').value = b.customerName || '';
-    $('hallName').value = b.hallName || '';
+    populateHallOptions(b.hallName || '');
     $('eventDate').value = b.eventDate || '';
     $('hallCapacity').value = b.hallCapacity ?? '';
     $('rentAmount').value = b.rentAmount ?? '';
     $('bookingStatus').value = b.bookingStatus || 'PENDING';
+  } else {
+    populateHallOptions();
+    $('rentAmount').value = 500;
+    $('newHallName').value = '';
   }
   bookingModal.show();
 }
 $('addBookingBtn').addEventListener('click', () => openForm());
 $('refreshBtn').addEventListener('click', loadBookings);
 $('searchBox').addEventListener('input', render);
+$('customerName').addEventListener('input', e => {
+  e.target.value = keepAlphabetsOnly(e.target.value);
+});
+$('newHallName').addEventListener('input', e => {
+  e.target.value = keepAlphabetsOnly(e.target.value);
+});
+$('hallName').addEventListener('change', () => {
+  const isNewHall = $('hallName').value === 'ADD_NEW';
+  $('newHallGroup').classList.toggle('d-none', !isNewHall);
+  $('newHallName').required = isNewHall;
+  if (!isNewHall) $('newHallName').value = '';
+});
 
 $('bookingForm').addEventListener('submit', async e => {
   e.preventDefault();
@@ -84,13 +131,19 @@ $('bookingForm').addEventListener('submit', async e => {
   const today = new Date(); today.setHours(0,0,0,0);
   const selected = new Date(date + 'T00:00:00');
   if (!date || selected <= today) { showAlert('Event date must be after today.', 'warning', 'formAlert'); return; }
-  if (Number($('hallCapacity').value) <= 50) { showAlert('Hall capacity must be greater than 50.', 'warning', 'formAlert'); return; }
-  if (Number($('rentAmount').value) <= 0) { showAlert('Rent amount must be greater than zero.', 'warning', 'formAlert'); return; }
+  if (Number($('hallCapacity').value) < 50) { showAlert('Hall capacity must be at least 50.', 'warning', 'formAlert'); return; }
+  const rent = Number($('rentAmount').value);
+  if (rent < 500 || (rent - 500) % 50 !== 0) { showAlert('Rent must start at ₹500 and increase in steps of ₹50.', 'warning', 'formAlert'); return; }
 
   const id = $('bookingId').value;
+  const selectedHall = $('hallName').value;
+  const customerName = $('customerName').value.trim();
+  const hallName = selectedHall === 'ADD_NEW' ? $('newHallName').value.trim() : selectedHall;
+  if (!/^[A-Za-z ]+$/.test(customerName)) { showAlert('Customer name must contain alphabets and spaces only.', 'warning', 'formAlert'); return; }
+  if (!/^[A-Za-z ]+$/.test(hallName)) { showAlert('Hall name must contain alphabets and spaces only.', 'warning', 'formAlert'); return; }
   const payload = {
-    customerName: $('customerName').value.trim(),
-    hallName: $('hallName').value.trim(),
+    customerName,
+    hallName,
     eventDate: date,
     hallCapacity: Number($('hallCapacity').value),
     rentAmount: Number($('rentAmount').value),
