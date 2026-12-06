@@ -268,13 +268,14 @@ MarriageHallBooking/
 
 ### New Booking
 
-<img width="621" height="667" alt="NB1" src="https://github.com/user-attachments/assets/d4450920-152c-4ada-bc63-defbb93d4872" />
+<img width="622" height="692" alt="NB1" src="https://github.com/user-attachments/assets/9f7e9391-c667-4da3-a7d2-7ab794c67136" />
 
 ### Invalid Booking
-<img width="620" height="760" alt="IVB" src="https://github.com/user-attachments/assets/37970711-369d-4c42-9e31-5918ee599e66" />
+<img width="626" height="790" alt="IVB" src="https://github.com/user-attachments/assets/8d85c9d1-51a8-4384-9e21-504c64796724" />
 
 ### Booking Management
-<img width="1917" height="911" alt="B1" src="https://github.com/user-attachments/assets/8b8ab42a-6fa9-4d6c-80a5-f8a1f14ebf24" />
+<img width="1917" height="907" alt="B1" src="https://github.com/user-attachments/assets/30d6091f-cb52-4b36-952f-5107aa2a6348" />
+
 
 ### Marriage Hall Directory
 
